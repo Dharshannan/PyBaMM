@@ -442,12 +442,12 @@ def rpt_selection(data_dir, results_dir, trim=0.01):
                 ad.tick_params(labelleft=False)
             style.panel_label(ad, 4 * r_ + c + 1, f"RPT{r}")
         av.set_ylabel("Terminal voltage [V]")
-        axs[r_, 1].set_ylabel("dV/dSoC [V]")
+        axs[r_, 1].set_ylabel("dV/dDoD [V]")
         av.legend(loc="lower left", title=ablations.cond_tag(cond), title_fontsize=7, fontsize=7)
         style.panel_label(av, 4 * r_)
     for a in axs[-1]:
         a.set_xlabel("Depth of discharge [-]")
-    fig.legend(handles=[Line2D([], [], color="0.3", lw=1.2, label="Measured (dV/dSoC: black)"),
+    fig.legend(handles=[Line2D([], [], color="0.3", lw=1.2, label="Measured (dV/dDoD: black)"),
                         Line2D([], [], color="0.3", ls="--", lw=1.1, label="Model")]
                + [Line2D([], [], color=c, lw=1.2, label=lab) for lab, c in RPT_ROLES],
                loc="outside upper center", ncol=5, frameon=False)
@@ -535,14 +535,14 @@ def graphical_abstract(data_dir, results_dir, key_v="25deg_full_soc", trim=0.01)
             ax_d.plot(x[x >= DVDSOC_FROM], d[x >= DVDSOC_FROM], color=col, lw=1.2 if ls == "-" else 1.0, ls=ls)
     ax_d.set_ylim(-2.6, 0)
     ax_v.set_ylabel("Voltage, C/20 [V]")
-    ax_d.set_ylabel("dV/dSoC [V]")
+    ax_d.set_ylabel("dV/dDoD [V]")
     ax_d.set_xlabel("Depth of discharge [-]")
     ax_v.tick_params(labelbottom=False)
     ax_v.legend(loc="lower left", fontsize=7, handlelength=1.4)
     ax_d.legend(handles=[Line2D([], [], color="0.3", lw=1.2, label="Measured"),
                          Line2D([], [], color="0.3", ls="--", lw=1.0, label="Model")], loc="lower center", ncol=2, fontsize=7)
     fig.text(0.285, 0.475, "One parameter set, four cells", ha="center", va="bottom", fontsize=9, fontweight="bold")
-    fig.text(0.79, 0.475, ablations.cond_tag(cond).split(", ", 1)[1] + ": voltage and dV/dSoC", ha="center",
+    fig.text(0.79, 0.475, ablations.cond_tag(cond).split(", ", 1)[1] + ": voltage and dV/dDoD", ha="center",
              va="bottom", fontsize=9, fontweight="bold")
     fig.legend(handles=[Line2D([], [], color=CELL_COLOR[k], lw=1.2, label=ablations.cond_tag(c).split(", ", 1)[1])
                         for k, c in CONDITIONS.items()],

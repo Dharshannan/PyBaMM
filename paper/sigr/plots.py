@@ -138,7 +138,7 @@ def rpt_dod(res, curves, cond, data_dir, kind="voltage", trim=0.01, model_label=
     for ax in list(axes.flat)[len(pairs):]:
         ax.set_visible(False)
     for ax in axes[:, 0]:
-        ax.set_ylabel("Terminal voltage [V]" if kind == "voltage" else "dV/dSoC [V]")
+        ax.set_ylabel("Terminal voltage [V]" if kind == "voltage" else "dV/dDoD [V]")
     for c in range(ncol):  # x label on the lowest visible panel of each column
         col = [a for a in axes[:, c] if a.get_visible()]
         if col:

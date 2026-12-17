@@ -190,7 +190,7 @@ def dod_figure(runs, meas, key, which, kind):
     for ax in list(axes.flat)[len(rpts):]:
         ax.set_visible(False)
     for ax in axes[:, 0]:
-        ax.set_ylabel("Terminal voltage [V]" if kind == "voltage" else "dV/dSoC [V]")
+        ax.set_ylabel("Terminal voltage [V]" if kind == "voltage" else ("dV/dSoC [V]" if which == "charge" else "dV/dDoD [V]"))
     for c in range(ncol):
         col = [a for a in axes[:, c] if a.get_visible()]
         if col:

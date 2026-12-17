@@ -5,7 +5,8 @@
 Per cell: cumulative SEI volume in the negative electrode (lithium lost to SEI / z x partial molar volume, z = 2),
 split into silicon crack faces, silicon particle surface and graphite, against EFC; horizontal lines at the initial
 pore volume eps_0 L A and at the volume that brings the porosity to its floor (eps_0 - eps_min) L A; dotted line at
-the model knee (two-segment least-squares fit to the model's C/3 capacity). Also prints the numbers quoted in the text.
+the model knee (the two-segment fit of the measured knee, applied to the model C/20 RPT SoH at the measured RPT
+EFCs; tools/model_knee_c20.py). Also prints the numbers quoted in the text.
 """
 import argparse
 import os
@@ -23,6 +24,9 @@ from sigr import analysis as an, simulate as S, style  # noqa: E402
 from sigr.ablations import cond_tag  # noqa: E402
 from sigr.conditions import CONDITIONS  # noqa: E402
 from sigr.figures import C_GR, C_SEI, C_SI  # noqa: E402
+
+sys.path.insert(0, os.path.join(HERE, "tools"))
+from model_knee_c20 import model_knees  # noqa: E402
 
 F = 96485.33212
 Z_SEI = 2
@@ -52,7 +56,7 @@ def budget(key, results, data_dir):
     e = an.efc(res, res["thr"])[m]
     si, cr = res["Q_si_sei"][m], res["Q_si_sei_cracks"][m]
     gr = res["Q_side"][m] - si - cr
-    knee = two_segment_knee(an.efc(res, res["age_thr"]), an.ageing_soh(res))
+    knee = model_knees(res, cond, data_dir)[0]
     pmin, e_age = res["age_min_porosity"], an.efc(res, res["age_thr"])
     floor_efc = next((float(e_age[i]) for i in range(pmin.size) if pmin[i] <= eps_min + 0.002), np.nan)
     return dict(cond=cond, efc=e, v_cr=cr * cm3_per_ah, v_si=si * cm3_per_ah, v_gr=gr * cm3_per_ah,
