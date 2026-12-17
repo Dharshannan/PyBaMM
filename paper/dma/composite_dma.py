@@ -101,8 +101,12 @@ def load_discharge(path):
     Savitzky-Golay filter (cubic, SG_WINDOW_AH wide) on a uniform 1500-point grid
     (a smoothing spline with an automatic penalty bends away from the data where
     the voltage falls steeply at the window end). base_V is the base fit's voltage."""
-    d = pd.read_csv(path, usecols=["Q_discharge_Ah", "voltage_fit_used_V", "fit_objective_included",
-                                   "model_voltage_V"])
+    # model_voltage_V (the base fit) exists only in the curves of the original bundle; curves exported later
+    # from the raw data (refit_local/export_missing_c20.py) have no base fit, and base_V is then NaN.
+    d = pd.read_csv(path, usecols=lambda c: c in ("Q_discharge_Ah", "voltage_fit_used_V", "fit_objective_included",
+                                                  "model_voltage_V"))
+    if "model_voltage_V" not in d:
+        d["model_voltage_V"] = np.nan
     d = d.sort_values("Q_discharge_Ah").drop_duplicates("Q_discharge_Ah")
     q_full = float(d["Q_discharge_Ah"].max())
     w = d[d["fit_objective_included"].astype(bool)]
